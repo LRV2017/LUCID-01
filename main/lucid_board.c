@@ -3,6 +3,7 @@
 #include "lucid_cc1101.h"
 #include "driver/i2c.h"
 #include "driver/gpio.h"
+#include "freertos/FreeRTOS.h"
 #include "esp_log.h"
 #include <string.h>
 static const char *TAG="lucid_board";
