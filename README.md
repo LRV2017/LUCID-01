@@ -1,31 +1,36 @@
-# LUCID-01
+# LUCID-01 OS
 
-Custom ESP32-S3 handheld multitool firmware and operating environment.
+A custom ESP32-S3 handheld multitool OS with a Flipper-inspired monochrome UI. Built with ESP-IDF and FreeRTOS; this is embedded firmware, not Linux.
 
-> **Development status:** early-stage firmware. This repository is the source of truth. Hardware-dependent features are being implemented incrementally and must be validated on the target board before being described as working.
+**Status: v0.2.0-dev.** The repository includes an initial OLED menu, CC1101 SPI reset/version probe, IR RMT transmit primitive, common raw .ir parser, NVS brightness settings API, SPI microSD mount attempt, passive Wi-Fi AP scan and passive BLE scan. These are development features and have not yet been validated on physical hardware. See docs/FEATURES.md for the exact feature matrix.
 
-## Target
-- ESP32-S3 N16R8 (16 MB flash, 8 MB PSRAM)
+## Hardware target
+- ESP32-S3 N16R8 development board
 - 1.3-inch 128x64 SH1106 OLED
-- CC1101 sub-GHz transceiver
-- PN532 NFC reader
-- IR receiver and transistor-driven IR LED
-- microSD storage
-- Six-button navigation
+- CC1101 sub-GHz transceiver (regional module/frequency selection matters)
+- PN532 NFC module in I2C mode (currently bus probe only)
+- IR receiver + transistor-driven IR LED
+- microSD SPI module
+- Six active-low buttons
+
+See hardware/BOM.md and hardware/PINOUT.md. The $50 target is an estimate; shipping and component variations may exceed it.
 
 ## Build
-Install ESP-IDF 5.2 or newer and run:
+Install Espressif ESP-IDF 5.2.3 or newer. From the repository root in an ESP-IDF terminal:
 
-```sh
+```bash
 idf.py set-target esp32s3
 idf.py build
-idf.py flash monitor
+idf.py -p COMx flash monitor
 ```
 
-See `docs/` and `hardware/` for architecture and wiring. Verify all GPIO assignments against your exact development board before connecting modules. Initial testing should use USB power.
+The GitHub Actions workflow attempts a clean ESP-IDF build on pushes and pull requests. A green workflow is required before calling a release hardware-ready.
 
 ## Compatibility
-LUCID aims to import/export documented Flipper-compatible `.ir` and `.sub` file formats for supported protocols. This does not imply compatibility with every Flipper feature, rolling-code remote, encrypted credential, or proprietary protocol. Only test equipment you own or are authorized to assess.
+The project targets practical file-level compatibility with Flipper .ir and .sub formats where protocol/hardware support exists. The current .ir parser handles a limited raw-signal subset; .sub is not yet implemented beyond file-extension recognition. Rolling-code remotes, encrypted credentials, proprietary protocols and hardware-specific features are not guaranteed.
+
+## Safety
+Use only on devices and tags you own or are authorized to test. LUCID does not implement jamming, deauthentication, credential theft or access-control bypass. Do not transmit on restricted frequencies or exceed local power/duty-cycle limits. Start hardware bring-up over USB, and use a protected battery with a correctly rated charger/regulator.
 
 ## License
-MIT
+MIT.
