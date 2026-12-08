@@ -2,13 +2,13 @@
 
 A custom ESP32-S3 handheld multitool OS with a Flipper-inspired monochrome UI. Built with ESP-IDF and FreeRTOS; this is embedded firmware, not Linux.
 
-**Status: v0.2.0-dev.** The repository includes an initial OLED menu, CC1101 SPI reset/version probe, IR RMT transmit primitive, common raw .ir parser, NVS brightness settings API, SPI microSD mount attempt, passive Wi-Fi AP scan and passive BLE scan. These are development features and have not yet been validated on physical hardware. See docs/FEATURES.md for the exact feature matrix.
+**Status: v0.2.0-dev.** The repository includes an initial OLED menu, CC1101 SPI reset/version probe, IR RMT transmit primitive, common raw .ir parser, NVS brightness settings API, SPI microSD mount attempt, passive Wi-Fi AP scan, passive BLE scan, and an initial PN532 command/Type-A UID inventory implementation. These are development features and have not yet been validated on physical hardware. See docs/FEATURES.md for the exact feature matrix.
 
 ## Hardware target
 - ESP32-S3 N16R8 development board
 - 1.3-inch 128x64 SH1106 OLED
 - CC1101 sub-GHz transceiver (regional module/frequency selection matters)
-- PN532 NFC module in I2C mode (currently bus probe only)
+- PN532 NFC module in I2C mode (initial firmware query and Type-A UID inventory)
 - IR receiver + transistor-driven IR LED
 - microSD SPI module
 - Six active-low buttons
